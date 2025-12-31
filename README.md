@@ -9,6 +9,7 @@ A professional Python-based data analysis tool designed for quick insights, stat
 - **Automated Visualizations**:
   - Correlation Heatmaps
   - Distribution Plots for all numeric features
+- **PDF Reporting**: Generate professional PDF reports with summaries and charts.
 - **Clean API**: Easy to integrate into existing workflows.
 
 ## Installation
@@ -32,6 +33,9 @@ print(summary)
 # Generate visualizations
 analyzer.plot_correlation('correlation.png')
 analyzer.plot_distributions('output_plots')
+
+# Generate a PDF report
+analyzer.generate_pdf_report('my_report.pdf')
 ```
 
 ## Project Structure

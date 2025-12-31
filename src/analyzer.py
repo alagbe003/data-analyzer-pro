@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
+from fpdf import FPDF
 
 class DataAnalyzer:
     """
@@ -70,6 +71,34 @@ class DataAnalyzer:
             plt.savefig(os.path.join(output_dir, f'{col}_distribution.png'))
             plt.close()
         print(f"Distribution plots saved to {output_dir}/")
+
+    def generate_pdf_report(self, output_path='data_report.pdf'):
+        """Generate a comprehensive PDF report of the data analysis."""
+        if self.df is None:
+            return
+        
+        pdf = FPDF()
+        pdf.add_page()
+        pdf.set_font("Arial", 'B', 16)
+        pdf.cell(200, 10, txt="Data Analysis Report", ln=True, align='C')
+        
+        # Summary Section
+        pdf.set_font("Arial", 'B', 12)
+        pdf.cell(200, 10, txt="1. Dataset Summary", ln=True, align='L')
+        pdf.set_font("Arial", '', 10)
+        pdf.cell(200, 10, txt=f"Rows: {self.df.shape[0]}, Columns: {self.df.shape[1]}", ln=True)
+        
+        # Correlation Matrix
+        self.plot_correlation('temp_corr.png')
+        pdf.add_page()
+        pdf.set_font("Arial", 'B', 12)
+        pdf.cell(200, 10, txt="2. Correlation Matrix", ln=True, align='L')
+        pdf.image('temp_corr.png', x=10, y=30, w=180)
+        
+        pdf.output(output_path)
+        if os.path.exists('temp_corr.png'):
+            os.remove('temp_corr.png')
+        print(f"PDF report generated: {output_path}")
 
 if __name__ == "__main__":
     # Example usage
